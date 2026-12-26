@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Candela Interactive | Indie Games & Interactive Apps</title>
   <meta name="description" content="Candela Interactive creates indie games, mobile apps, and interactive digital experiences." />
+  <link rel="icon" type="image/png" href="assets/logo-mark.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Montserrat:wght@500;600;700;800&display=swap" rel="stylesheet" />
@@ -131,17 +132,36 @@
 
     /* Hero */
     .hero {
-      padding: 96px 0 88px;
+      padding: 48px 0 88px;
       text-align: center;
     }
 
+    /* No stacking context here, so the GIF can blend with the glow behind it */
+    .hero .container {
+      z-index: auto;
+    }
+
     .hero-logo {
-      max-width: 340px;
+      max-width: 640px;
       width: 100%;
       height: auto;
       margin: 0 auto 28px;
       display: block;
-      filter: drop-shadow(0 0 28px rgba(251, 176, 36, 0.18));
+      /* Let the ambient glow show through the GIF's dark background */
+      mix-blend-mode: screen;
+      /* Fade the GIF's edges into the page background */
+      -webkit-mask-image: linear-gradient(90deg, transparent, #000 14%, #000 86%, transparent), linear-gradient(transparent, #000 10%, #000 94%, transparent);
+      -webkit-mask-composite: source-in;
+      mask-image: linear-gradient(90deg, transparent, #000 14%, #000 86%, transparent), linear-gradient(transparent, #000 10%, #000 94%, transparent);
+      mask-composite: intersect;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .hero-logo {
+        max-width: 420px;
+        -webkit-mask-image: none;
+        mask-image: none;
+      }
     }
 
     .hero h1 {
@@ -370,7 +390,7 @@
     @media (max-width: 640px) {
       nav ul { gap: 16px; }
       .brand-text { display: none; }
-      .hero { padding: 64px 0 56px; }
+      .hero { padding: 32px 0 56px; }
       .about-box { padding: 28px 22px; }
       .footer-inner { flex-direction: column; text-align: center; }
     }
@@ -382,7 +402,7 @@
   <header>
     <div class="container nav">
       <a href="#" class="brand">
-        <img src="assets/logo.png" alt="Candela Interactive Logo" />
+        <img src="assets/logo-mark.png" alt="Candela Interactive Logo" width="36" height="36" />
         <div class="brand-text">
           CANDELA
           <span>INTERACTIVE</span>
@@ -401,7 +421,11 @@
   <main>
     <section class="hero">
       <div class="container">
-        <img src="assets/logo.png" alt="Candela Interactive" class="hero-logo" />
+        <picture>
+          <!-- Still logo for visitors who have reduced motion turned on -->
+          <source media="(prefers-reduced-motion: reduce)" srcset="assets/logo.png" width="866" height="587" />
+          <img src="assets/intro.gif" alt="Candela Interactive" class="hero-logo" width="640" height="360" />
+        </picture>
         <h1>Sparking <span class="accent">Playful Worlds</span> & Interactive Apps</h1>
         <p>Independent game development and mobile app studio crafting memorable, polished experiences for iOS and beyond.</p>
         <div class="cta-group">
