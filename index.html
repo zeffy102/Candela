@@ -410,6 +410,7 @@
       .footer-inner { flex-direction: column; text-align: center; }
     }
   </style>
+  <noscript><style>.hero-logo { visibility: hidden; } .hero-still { opacity: 1; }</style></noscript>
 </head>
 <body>
   <div class="ambient-glow"></div>
@@ -437,9 +438,7 @@
     <section class="hero">
       <div class="container">
         <div class="hero-intro" id="intro">
-          <video class="hero-logo" width="1280" height="720" autoplay muted playsinline preload="auto" disablepictureinpicture aria-hidden="true">
-            <source src="assets/intro.mp4" type="video/mp4" />
-          </video>
+          <video class="hero-logo" width="1280" height="720" muted playsinline disablepictureinpicture aria-hidden="true" data-src="assets/intro.mp4"></video>
           <!-- Still logo: shown when motion is reduced or the video can't autoplay -->
           <img src="assets/logo.png" alt="Candela Interactive" class="hero-still" width="866" height="587" />
         </div>
@@ -526,19 +525,27 @@
   <script>
     document.getElementById('year').textContent = new Date().getFullYear();
 
-    // If the intro video can't play, show the still logo instead
+    // Play the intro once. If it can't load or autoplay, show the still logo instead.
+    // The file is fetched whole because Safari won't stream video from a host
+    // that ignores range requests, which Cloudflare Pages does.
     (function () {
       var intro = document.getElementById('intro');
       var video = intro.querySelector('video');
       function showStill() { intro.classList.add('show-still'); }
-      function showVideo() { intro.classList.remove('show-still'); }
-      video.addEventListener('playing', showVideo);
-      if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-        video.pause();
-        return;
-      }
-      var attempt = video.play();
-      if (attempt) attempt.catch(showStill);
+      if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+      if (!window.fetch) { showStill(); return; }
+      video.addEventListener('error', showStill);
+      video.addEventListener('playing', function () { intro.classList.remove('show-still'); });
+      fetch(video.getAttribute('data-src'))
+        .then(function (res) {
+          if (!res.ok) throw new Error('Intro video: HTTP ' + res.status);
+          return res.blob();
+        })
+        .then(function (blob) {
+          video.src = URL.createObjectURL(blob);
+          return video.play();
+        })
+        .catch(showStill);
     })();
   </script>
 </body>
