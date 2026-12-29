@@ -8,9 +8,11 @@
   <link rel="icon" type="image/png" href="/assets/logo-mark.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Berkshire+Swash&amp;family=Figtree:wght@400;500;700&amp;family=Montserrat:wght@600;700&amp;display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Caprasimo&amp;family=Figtree:wght@400;500;700&amp;family=Montserrat:wght@600;700&amp;display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="/assets/site.css" />
   <link rel="stylesheet" href="/assets/christmas.css" />
+  <meta property="og:title" content="Christmas Scavenger Hunt" />
+  <meta property="og:image" content="https://candelainteractive.com/assets/games/christmas-hunt-share.jpg" />
 </head>
 <body class="xmas">
 
@@ -35,50 +37,42 @@
   </header>
 
   <main>
-    <section class="hunt">
-      <div class="hunt-inner">
-        <div class="hunt-copy">
-          <h1>Christmas Scavenger Hunt</h1>
-          <p>A festive, camera-powered scavenger hunt app built for families and holiday fun, featuring custom animations and interactive challenges.</p>
-          <p class="hunt-prompt" id="hunt-status" role="status">Five things are hidden in this room. Move the viewfinder around and tap each one you find.</p>
-          <ul class="hunt-list">
-            <li data-item="candy-cane"><img src="/assets/games/item-candy-cane.svg" alt="" width="40" height="40" />Candy cane</li>
-            <li data-item="gingerbread"><img src="/assets/games/item-gingerbread.svg" alt="" width="40" height="40" />Gingerbread man</li>
-            <li data-item="bell"><img src="/assets/games/item-bell.svg" alt="" width="40" height="40" />Bell</li>
-            <li data-item="mitten"><img src="/assets/games/item-mitten.svg" alt="" width="40" height="40" />Mitten</li>
-            <li data-item="snow-globe"><img src="/assets/games/item-snow-globe.svg" alt="" width="40" height="40" />Snow globe</li>
-          </ul>
-        </div>
-        <div>
-          <div class="room" id="room">
-            <img class="room-art" src="/assets/games/christmas-room.svg" alt="A living room at Christmas with a fireplace, a decorated tree, an armchair and presents" width="1200" height="900" draggable="false" />
-            <button type="button" class="find" data-item="candy-cane" style="left: 76.5%; top: 39%; width: 6.5%;" aria-label="Candy cane"><img src="/assets/games/item-candy-cane.svg" alt="" width="100" height="100" draggable="false" /></button>
-            <button type="button" class="find" data-item="gingerbread" style="left: 41.8%; top: 24.2%; width: 7%;" aria-label="Gingerbread man"><img src="/assets/games/item-gingerbread.svg" alt="" width="100" height="100" draggable="false" /></button>
-            <button type="button" class="find" data-item="bell" style="left: 83.5%; top: 80%; width: 6%;" aria-label="Bell"><img src="/assets/games/item-bell.svg" alt="" width="100" height="100" draggable="false" /></button>
-            <button type="button" class="find" data-item="mitten" style="left: 9.5%; top: 68%; width: 8%;" aria-label="Mitten"><img src="/assets/games/item-mitten.svg" alt="" width="100" height="100" draggable="false" /></button>
-            <button type="button" class="find" data-item="snow-globe" style="left: 53.6%; top: 24%; width: 7%;" aria-label="Snow globe"><img src="/assets/games/item-snow-globe.svg" alt="" width="100" height="100" draggable="false" /></button>
-            <div class="finder" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
-          </div>
-          <p class="room-note">A mini hunt made for this page. It isn&rsquo;t a screenshot from the app.</p>
-        </div>
+    <h1 class="visually-hidden">Christmas Scavenger Hunt</h1>
+
+    <div class="scene" id="scene">
+      <img class="scene-art" src="/assets/games/christmas-hunt.webp" srcset="/assets/games/christmas-hunt-1200.webp 1200w, /assets/games/christmas-hunt.webp 2000w" sizes="100vw" alt="A penguin and a snowman slide through a snowy village toward a phone taking a photo, while Santa&rsquo;s sleigh crosses the full moon" width="2000" height="1125" draggable="false" />
+          <button type="button" class="find" data-item="penguin" style="left: 7%; top: 55.1%; width: 24%; height: 28.9%;" aria-label="Penguin"></button>
+          <button type="button" class="find" data-item="santa" style="left: 38.7%; top: 21.8%; width: 8.8%; height: 13.1%;" aria-label="Santa"></button>
+          <button type="button" class="find" data-item="snowman" style="left: 67.5%; top: 36.9%; width: 25%; height: 43.6%;" aria-label="Snowman"></button>
+          <button type="button" class="find" data-item="ornament" style="left: 32%; top: 68.6%; width: 6.7%; height: 13.5%;" aria-label="Ornament"></button>
+          <button type="button" class="find" data-item="candy-cane" style="left: 37.8%; top: 77.8%; width: 8.4%; height: 8.4%;" aria-label="Candy cane"></button>
+          <button type="button" class="find" data-item="holly" style="left: 55.4%; top: 74.2%; width: 8.8%; height: 11.3%;" aria-label="Holly"></button>
+      <div class="finder" id="finder" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+    </div>
+
+    <section class="album">
+      <div class="album-inner">
+        <h2 id="hunt-status" role="status">Tap the six friends and treasures in the picture to photograph them</h2>
+        <ul class="prints">
+          <li data-item="penguin"><div class="photo"><img src="/assets/games/snap-penguin.webp" alt="" width="320" height="320" /></div><span>Penguin</span></li>
+          <li data-item="santa"><div class="photo"><img src="/assets/games/snap-santa.webp" alt="" width="320" height="320" /></div><span>Santa</span></li>
+          <li data-item="snowman"><div class="photo"><img src="/assets/games/snap-snowman.webp" alt="" width="320" height="320" /></div><span>Snowman</span></li>
+          <li data-item="ornament"><div class="photo"><img src="/assets/games/snap-ornament.webp" alt="" width="320" height="320" /></div><span>Ornament</span></li>
+          <li data-item="candy-cane"><div class="photo"><img src="/assets/games/snap-candy-cane.webp" alt="" width="320" height="320" /></div><span>Candy cane</span></li>
+          <li data-item="holly"><div class="photo"><img src="/assets/games/snap-holly.webp" alt="" width="320" height="320" /></div><span>Holly</span></li>
+        </ul>
+        <p class="album-note">This mini hunt was made for the website. It isn&rsquo;t a screenshot from the app.</p>
       </div>
     </section>
 
-    <section class="tags">
-      <h2>Under the wrapping</h2>
-      <div class="tag-row">
-        <div class="tag">
-          <h3>Your camera joins in</h3>
-          <p>The hunt runs through the camera on your iOS device.</p>
-        </div>
-        <div class="tag">
-          <h3>Made for families</h3>
-          <p>Festive fun to share when everyone is home for the holidays.</p>
-        </div>
-        <div class="tag">
-          <h3>Lively all the way</h3>
-          <p>Custom animations and interactive challenges keep the hunt going.</p>
-        </div>
+    <section class="about-app">
+      <div class="about-app-inner">
+        <p class="lead">A festive, camera-powered scavenger hunt app built for families and holiday fun, featuring custom animations and interactive challenges.</p>
+        <dl>
+          <div><dt>Your camera joins in</dt><dd>The hunt runs through the camera on your iOS device.</dd></div>
+          <div><dt>Made for families</dt><dd>Festive fun to share when everyone is home for the holidays.</dd></div>
+          <div><dt>Lively all the way</dt><dd>Custom animations and interactive challenges keep the hunt going.</dd></div>
+        </dl>
       </div>
     </section>
 
