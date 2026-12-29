@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>School Yard Snowball Fight | Candela Interactive</title>
+  <meta name="description" content="A fast-paced first-person 3D snowball fight game for mobile, in development at Candela Interactive." />
+  <link rel="icon" type="image/png" href="/assets/logo-mark.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@700;800&amp;family=Nunito+Sans:wght@400;600;800&amp;family=Montserrat:wght@600;700&amp;display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/assets/site.css" />
+  <link rel="stylesheet" href="/assets/school-yard.css" />
+  <meta property="og:title" content="School Yard Snowball Fight" />
+  <meta property="og:image" content="https://candelainteractive.com/assets/games/school-yard-share.jpg" />
+</head>
+<body class="yard-page">
+
+
+  <header>
+    <div class="container nav">
+      <a href="/" class="brand" aria-label="Candela Interactive home">
+        <img src="/assets/logo-mark.png" alt="" width="36" height="36" />
+        <div class="brand-text">
+          CANDELA
+          <span>INTERACTIVE</span>
+        </div>
+      </a>
+      <nav>
+        <ul>
+          <li><a href="/projects">Projects</a></li>
+          <li><a href="/about">About</a></li>
+          <li><a href="/support">Support</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <h1 class="visually-hidden">School Yard Snowball Fight</h1>
+
+    <div class="yard" id="yard">
+      <img class="yard-art" src="/assets/games/school-yard.webp" srcset="/assets/games/school-yard-1200.webp 1200w, /assets/games/school-yard.webp 2000w" sizes="100vw" alt="Kids in bright winter coats throw snowballs from behind snow forts in front of a brick school" width="2000" height="1125" draggable="false" />
+      <canvas id="snow" aria-hidden="true"></canvas>
+    </div>
+
+    <section class="aim">
+      <div class="aim-inner">
+        <h2 id="aim-status" role="status">Tap the picture to throw. Can you hit all three flags and three bubbles?</h2>
+        <ul class="targets">
+          <li><button type="button" class="target" data-x="10.2" data-y="50" aria-label="Throw at the red flag"><img src="/assets/games/target-red-flag.webp" alt="" width="200" height="200" /><span>Red flag</span></button></li>
+          <li><button type="button" class="target" data-x="46.4" data-y="49.4" aria-label="Throw at the blue flag"><img src="/assets/games/target-blue-flag.webp" alt="" width="200" height="200" /><span>Blue flag</span></button></li>
+          <li><button type="button" class="target" data-x="65.9" data-y="47.3" aria-label="Throw at the yellow flag"><img src="/assets/games/target-yellow-flag.webp" alt="" width="200" height="200" /><span>Yellow flag</span></button></li>
+          <li><button type="button" class="target" data-x="26.2" data-y="12" aria-label="Throw at the star bubble"><img src="/assets/games/target-star-bubble.webp" alt="" width="200" height="200" /><span>Star bubble</span></button></li>
+          <li><button type="button" class="target" data-x="74.05" data-y="11.7" aria-label="Throw at the purple bubble"><img src="/assets/games/target-purple-bubble.webp" alt="" width="200" height="200" /><span>Purple bubble</span></button></li>
+          <li><button type="button" class="target" data-x="76.9" data-y="21.3" aria-label="Throw at the teal bubble"><img src="/assets/games/target-teal-bubble.webp" alt="" width="200" height="200" /><span>Teal bubble</span></button></li>
+        </ul>
+        <button type="button" class="again" id="again" hidden>Play Again</button>
+        <p class="aim-note">This warm-up was made for the website. It isn&rsquo;t footage of the game.</p>
+      </div>
+    </section>
+
+    <section class="bricks">
+      <div class="bricks-inner">
+        <p class="lead">A fast-paced first-person 3D snowball fight game crafted in Unity, bringing crisp winter action and playful physics to mobile.</p>
+        <dl>
+          <div><dt>First person, full 3D</dt><dd>You see the snowball fight through your own eyes.</dd></div>
+          <div><dt>Fast</dt><dd>Quick, crisp winter action from the first throw.</dd></div>
+          <div><dt>Playful physics</dt><dd>Made in Unity, with snowballs that are fun to throw.</dd></div>
+        </dl>
+      </div>
+    </section>
+
+    <section class="status">
+      <h2>In development for mobile</h2>
+      <p>School Yard Snowball Fight isn&rsquo;t out yet. We&rsquo;ll post news here as it gets closer.</p>
+      <div class="cta-group">
+        <a href="/support" class="btn btn-primary">Contact Studio</a>
+        <a href="/christmas-scavenger-hunt" class="btn btn-secondary">See Christmas Scavenger Hunt</a>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <div>&copy; <span id="year"></span> Candela Interactive. All rights reserved.</div>
+      <div class="footer-links">
+        <a href="/privacy.html">Privacy Policy</a>
+        <a href="/support">Support</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    document.getElementById('year').textContent = new Date().getFullYear();
+  </script>
+  <script src="/assets/school-yard.js"></script>
+</body>
+</html>
