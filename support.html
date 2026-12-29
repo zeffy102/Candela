@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Support &amp; Contact | Candela Interactive</title>
+  <meta name="description" content="Get help with a Candela Interactive app or contact the studio." />
+  <link rel="icon" type="image/png" href="/assets/logo-mark.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Montserrat:wght@500;600;700;800&amp;display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/assets/site.css" />
+</head>
+<body>
+  <div class="ambient-glow"></div>
+
+  <header>
+    <div class="container nav">
+      <a href="/" class="brand" aria-label="Candela Interactive home">
+        <img src="/assets/logo-mark.png" alt="" width="36" height="36" />
+        <div class="brand-text">
+          CANDELA
+          <span>INTERACTIVE</span>
+        </div>
+      </a>
+      <nav>
+        <ul>
+          <li><a href="/projects">Projects</a></li>
+          <li><a href="/about">About</a></li>
+          <li><a href="/support" aria-current="page">Support</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <div class="container">
+      <div class="page-head">
+        <h1>Support &amp; Contact</h1>
+        <p>Need help with one of our apps or want to connect with Candela Interactive?</p>
+      </div>
+      <div class="page-body">
+        <div class="about-box">
+          <p style="margin-bottom: 20px;">For app support, feedback, or business inquiries, reach out directly:</p>
+          <a href="mailto:support@yourdomain.com" class="btn btn-primary">support@yourdomain.com</a>
+        </div>
+        <div class="help-list">
+          <h2>Reporting a problem? Please include:</h2>
+          <ul>
+            <li>Which game or app you were using</li>
+            <li>Your device and its software version, such as iPhone 15 on iOS 18</li>
+            <li>What you were doing when it happened, and a screenshot if you have one</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <div>&copy; <span id="year"></span> Candela Interactive. All rights reserved.</div>
+      <div class="footer-links">
+        <a href="/privacy.html">Privacy Policy</a>
+        <a href="/support">Support</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    document.getElementById('year').textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>

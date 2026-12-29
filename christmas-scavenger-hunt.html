@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Christmas Scavenger Hunt | Candela Interactive</title>
+  <meta name="description" content="A festive, camera-powered scavenger hunt app for families, from Candela Interactive." />
+  <link rel="icon" type="image/png" href="/assets/logo-mark.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Berkshire+Swash&amp;family=Figtree:wght@400;500;700&amp;family=Montserrat:wght@600;700&amp;display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/assets/site.css" />
+  <link rel="stylesheet" href="/assets/christmas.css" />
+</head>
+<body class="xmas">
+
+
+  <header>
+    <div class="container nav">
+      <a href="/" class="brand" aria-label="Candela Interactive home">
+        <img src="/assets/logo-mark.png" alt="" width="36" height="36" />
+        <div class="brand-text">
+          CANDELA
+          <span>INTERACTIVE</span>
+        </div>
+      </a>
+      <nav>
+        <ul>
+          <li><a href="/projects">Projects</a></li>
+          <li><a href="/about">About</a></li>
+          <li><a href="/support">Support</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hunt">
+      <div class="hunt-inner">
+        <div class="hunt-copy">
+          <h1>Christmas Scavenger Hunt</h1>
+          <p>A festive, camera-powered scavenger hunt app built for families and holiday fun, featuring custom animations and interactive challenges.</p>
+          <p class="hunt-prompt" id="hunt-status" role="status">Five things are hidden in this room. Move the viewfinder around and tap each one you find.</p>
+          <ul class="hunt-list">
+            <li data-item="candy-cane"><img src="/assets/games/item-candy-cane.svg" alt="" width="40" height="40" />Candy cane</li>
+            <li data-item="gingerbread"><img src="/assets/games/item-gingerbread.svg" alt="" width="40" height="40" />Gingerbread man</li>
+            <li data-item="bell"><img src="/assets/games/item-bell.svg" alt="" width="40" height="40" />Bell</li>
+            <li data-item="mitten"><img src="/assets/games/item-mitten.svg" alt="" width="40" height="40" />Mitten</li>
+            <li data-item="snow-globe"><img src="/assets/games/item-snow-globe.svg" alt="" width="40" height="40" />Snow globe</li>
+          </ul>
+        </div>
+        <div>
+          <div class="room" id="room">
+            <img class="room-art" src="/assets/games/christmas-room.svg" alt="A living room at Christmas with a fireplace, a decorated tree, an armchair and presents" width="1200" height="900" draggable="false" />
+            <button type="button" class="find" data-item="candy-cane" style="left: 76.5%; top: 39%; width: 6.5%;" aria-label="Candy cane"><img src="/assets/games/item-candy-cane.svg" alt="" width="100" height="100" draggable="false" /></button>
+            <button type="button" class="find" data-item="gingerbread" style="left: 41.8%; top: 24.2%; width: 7%;" aria-label="Gingerbread man"><img src="/assets/games/item-gingerbread.svg" alt="" width="100" height="100" draggable="false" /></button>
+            <button type="button" class="find" data-item="bell" style="left: 83.5%; top: 80%; width: 6%;" aria-label="Bell"><img src="/assets/games/item-bell.svg" alt="" width="100" height="100" draggable="false" /></button>
+            <button type="button" class="find" data-item="mitten" style="left: 9.5%; top: 68%; width: 8%;" aria-label="Mitten"><img src="/assets/games/item-mitten.svg" alt="" width="100" height="100" draggable="false" /></button>
+            <button type="button" class="find" data-item="snow-globe" style="left: 53.6%; top: 24%; width: 7%;" aria-label="Snow globe"><img src="/assets/games/item-snow-globe.svg" alt="" width="100" height="100" draggable="false" /></button>
+            <div class="finder" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+          </div>
+          <p class="room-note">A mini hunt made for this page. It isn&rsquo;t a screenshot from the app.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="tags">
+      <h2>Under the wrapping</h2>
+      <div class="tag-row">
+        <div class="tag">
+          <h3>Your camera joins in</h3>
+          <p>The hunt runs through the camera on your iOS device.</p>
+        </div>
+        <div class="tag">
+          <h3>Made for families</h3>
+          <p>Festive fun to share when everyone is home for the holidays.</p>
+        </div>
+        <div class="tag">
+          <h3>Lively all the way</h3>
+          <p>Custom animations and interactive challenges keep the hunt going.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="next">
+      <h2>Need a hand with the hunt?</h2>
+      <div class="cta-group">
+        <a href="/support" class="btn btn-primary">Get Support</a>
+        <a href="/snowball-fight-3d" class="btn btn-secondary">See Snowball Fight 3D</a>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <div>&copy; <span id="year"></span> Candela Interactive. All rights reserved.</div>
+      <div class="footer-links">
+        <a href="/privacy.html">Privacy Policy</a>
+        <a href="/support">Support</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    document.getElementById('year').textContent = new Date().getFullYear();
+  </script>
+  <script src="/assets/christmas.js"></script>
+</body>
+</html>

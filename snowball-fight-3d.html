@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Snowball Fight 3D | Candela Interactive</title>
+  <meta name="description" content="A fast-paced first-person 3D snowball fight game for mobile, in development at Candela Interactive." />
+  <link rel="icon" type="image/png" href="/assets/logo-mark.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Titan+One&amp;family=Nunito+Sans:wght@400;600;800&amp;family=Montserrat:wght@600;700&amp;display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/assets/site.css" />
+  <link rel="stylesheet" href="/assets/snowball.css" />
+</head>
+<body class="snow">
+
+
+  <header>
+    <div class="container nav">
+      <a href="/" class="brand" aria-label="Candela Interactive home">
+        <img src="/assets/logo-mark.png" alt="" width="36" height="36" />
+        <div class="brand-text">
+          CANDELA
+          <span>INTERACTIVE</span>
+        </div>
+      </a>
+      <nav>
+        <ul>
+          <li><a href="/projects">Projects</a></li>
+          <li><a href="/about">About</a></li>
+          <li><a href="/support">Support</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="field" id="field">
+      <canvas id="throws" aria-hidden="true"></canvas>
+      <div class="field-copy">
+        <h1>Snowball Fight 3D</h1>
+        <p>A fast-paced first-person 3D snowball fight game crafted in Unity, bringing crisp winter action and playful physics to mobile.</p>
+        <div class="field-actions">
+          <button type="button" class="throw-btn" id="throw">Throw a Snowball</button>
+          <span class="score" role="status"><b id="hits">0</b> <span id="hits-label">hits</span></span>
+        </div>
+      </div>
+      <p class="field-note">Click or tap anywhere to throw. This warm-up was made for this page and is not footage of the game.</p>
+    </section>
+
+    <section class="facts">
+      <h2>What we&rsquo;re building</h2>
+      <dl>
+        <div><dt>First person, full 3D</dt><dd>You see the snowball fight through your own eyes.</dd></div>
+        <div><dt>Fast</dt><dd>Quick, crisp winter action from the first throw.</dd></div>
+        <div><dt>Playful physics</dt><dd>Made in Unity, with snowballs that are fun to throw.</dd></div>
+      </dl>
+    </section>
+
+    <section class="status">
+      <h2>In development for mobile</h2>
+      <p>Snowball Fight 3D isn&rsquo;t out yet. We&rsquo;ll post news here as it gets closer.</p>
+      <div class="cta-group">
+        <a href="/support" class="btn btn-primary">Contact Studio</a>
+        <a href="/christmas-scavenger-hunt" class="btn btn-secondary">See Christmas Scavenger Hunt</a>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <div>&copy; <span id="year"></span> Candela Interactive. All rights reserved.</div>
+      <div class="footer-links">
+        <a href="/privacy.html">Privacy Policy</a>
+        <a href="/support">Support</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    document.getElementById('year').textContent = new Date().getFullYear();
+  </script>
+  <script src="/assets/snowball.js"></script>
+</body>
+</html>

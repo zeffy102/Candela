@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Games &amp; Apps | Candela Interactive</title>
+  <meta name="description" content="Games and apps from Candela Interactive: Christmas Scavenger Hunt and Snowball Fight 3D." />
+  <link rel="icon" type="image/png" href="/assets/logo-mark.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Montserrat:wght@500;600;700;800&amp;display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/assets/site.css" />
+</head>
+<body>
+  <div class="ambient-glow"></div>
+
+  <header>
+    <div class="container nav">
+      <a href="/" class="brand" aria-label="Candela Interactive home">
+        <img src="/assets/logo-mark.png" alt="" width="36" height="36" />
+        <div class="brand-text">
+          CANDELA
+          <span>INTERACTIVE</span>
+        </div>
+      </a>
+      <nav>
+        <ul>
+          <li><a href="/projects" aria-current="page">Projects</a></li>
+          <li><a href="/about">About</a></li>
+          <li><a href="/support">Support</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <div class="container">
+      <div class="page-head">
+        <h1>Games &amp; Apps</h1>
+        <p>Current releases and titles in active development under Candela Interactive.</p>
+      </div>
+      <div class="page-body">
+        <article class="game-row">
+          <div class="game-row-art">
+            <img src="/assets/games/christmas-card.svg" alt="A living room at Christmas seen through a camera viewfinder, with a gingerbread man spotted on the mantel" width="1200" height="900" />
+          </div>
+          <div>
+            <span class="badge">iOS • Active</span>
+            <h2>Christmas Scavenger Hunt</h2>
+            <p>A festive, camera-powered scavenger hunt app built for families and holiday fun, featuring custom animations and interactive challenges.</p>
+            <a href="/christmas-scavenger-hunt" class="btn btn-primary" aria-label="Visit the Christmas Scavenger Hunt site">Visit Site</a>
+          </div>
+        </article>
+        <article class="game-row">
+          <div class="game-row-art">
+            <img src="/assets/games/snowball-card.svg" alt="First-person view of a mittened hand holding a snowball, facing two snowmen across a snowy field" width="1200" height="900" />
+          </div>
+          <div>
+            <span class="badge">Unity 3D • In Dev</span>
+            <h2>Snowball Fight 3D</h2>
+            <p>A fast-paced first-person 3D snowball fight game crafted in Unity, bringing crisp winter action and playful physics to mobile.</p>
+            <a href="/snowball-fight-3d" class="btn btn-primary" aria-label="Visit the Snowball Fight 3D site">Visit Site</a>
+          </div>
+        </article>
+
+        <div class="more-ideas">
+          <h2>More Ideas Brewing</h2>
+          <p>New prototypes, interactive web tools, and indie game concepts are always in the pipeline. Stay tuned for announcements.</p>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <div>&copy; <span id="year"></span> Candela Interactive. All rights reserved.</div>
+      <div class="footer-links">
+        <a href="/privacy.html">Privacy Policy</a>
+        <a href="/support">Support</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    document.getElementById('year').textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
