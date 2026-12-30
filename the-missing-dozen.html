@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>The Missing Dozen | Candela Interactive</title>
+  <meta name="description" content="A hidden object game set in a moonlit, overgrown greenhouse. Find all twelve missing objects before the clock runs out." />
+  <link rel="icon" type="image/png" href="/assets/logo-mark.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Almendra:wght@700&amp;family=Montserrat:wght@600;700&amp;family=Vollkorn:wght@400;600&amp;display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/assets/site.css" />
+  <link rel="stylesheet" href="/assets/missing-dozen.css" />
+  <link rel="canonical" href="https://candelainteractive.com/the-missing-dozen" />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://candelainteractive.com/the-missing-dozen" />
+  <meta property="og:title" content="The Missing Dozen" />
+  <meta property="og:description" content="Twelve hidden objects. One ticking clock." />
+  <meta property="og:image" content="https://candelainteractive.com/assets/games/missing-dozen-share.jpg" />
+  <meta name="twitter:card" content="summary_large_image" />
+</head>
+<body class="dozen">
+
+
+  <header>
+    <div class="container nav">
+      <a href="/" class="brand" aria-label="Candela Interactive home">
+        <img src="/assets/logo-mark.png" alt="" width="36" height="36" />
+        <div class="brand-text">
+          CANDELA
+          <span>INTERACTIVE</span>
+        </div>
+      </a>
+      <nav>
+        <ul>
+          <li><a href="/projects">Projects</a></li>
+          <li><a href="/about">About</a></li>
+          <li><a href="/support">Support</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <h1 class="visually-hidden">The Missing Dozen</h1>
+
+    <div class="greenhouse" id="greenhouse">
+      <img class="greenhouse-art" src="/assets/games/missing-dozen.webp" srcset="/assets/games/missing-dozen-1200.webp 1200w, /assets/games/missing-dozen.webp 2000w" sizes="100vw" alt="The Missing Dozen. Twelve hidden objects. One ticking clock. A hand holds a magnifying glass over a golden key on a table in a moonlit, overgrown greenhouse" width="2000" height="1125" draggable="false" />
+      <button type="button" class="hidden-object" data-item="moon" style="left: 26.5%; top: 4.89%; width: 5.5%; height: 9.78%;" aria-label="Full moon"></button>
+      <button type="button" class="hidden-object" data-item="raven" style="left: 15.25%; top: 31.11%; width: 9.6%; height: 13.07%;" aria-label="Raven"></button>
+      <button type="button" class="hidden-object" data-item="birdcage" style="left: 16.6%; top: 44.44%; width: 8%; height: 18.84%;" aria-label="Birdcage"></button>
+      <button type="button" class="hidden-object" data-item="skull" style="left: 11.4%; top: 49.78%; width: 5.2%; height: 16.71%;" aria-label="Skull"></button>
+      <button type="button" class="hidden-object" data-item="hourglass" style="left: 23.7%; top: 56.18%; width: 6.65%; height: 22.22%;" aria-label="Hourglass"></button>
+      <button type="button" class="hidden-object" data-item="pocket-watch" style="left: 5.6%; top: 63.29%; width: 6.7%; height: 16.00%;" aria-label="Pocket watch"></button>
+      <button type="button" class="hidden-object" data-item="emerald-ring" style="left: 14.6%; top: 68.00%; width: 8.9%; height: 19.56%;" aria-label="Emerald ring"></button>
+      <button type="button" class="hidden-object" data-item="compass" style="left: 29.85%; top: 71.11%; width: 7.15%; height: 10.67%;" aria-label="Compass"></button>
+      <button type="button" class="hidden-object" data-item="golden-key" style="left: 44.25%; top: 69.78%; width: 10.75%; height: 14.67%;" aria-label="Golden key"></button>
+      <button type="button" class="hidden-object" data-item="porcelain-face" style="left: 76.5%; top: 54.22%; width: 5.1%; height: 10.49%;" aria-label="Porcelain face"></button>
+      <button type="button" class="hidden-object" data-item="candle" style="left: 82%; top: 61.78%; width: 5.4%; height: 13.33%;" aria-label="Candle"></button>
+      <button type="button" class="hidden-object" data-item="oil-lamp" style="left: 87.85%; top: 42.67%; width: 7.9%; height: 33.96%;" aria-label="Oil lamp"></button>
+      <div class="lens" id="lens" aria-hidden="true"></div>
+    </div>
+
+    <section class="tray">
+      <div class="tray-inner">
+        <div class="tray-head">
+          <h2 id="search-status" role="status">Find all twelve objects. Your first tap starts the clock.</h2>
+          <div class="clock" id="clock" role="timer" aria-label="Time left">1:00</div>
+        </div>
+        <ul class="finds">
+          <li data-item="moon"><img src="/assets/games/found-moon.webp" alt="" width="240" height="240" /><span>Full moon</span></li>
+          <li data-item="raven"><img src="/assets/games/found-raven.webp" alt="" width="240" height="240" /><span>Raven</span></li>
+          <li data-item="birdcage"><img src="/assets/games/found-birdcage.webp" alt="" width="240" height="240" /><span>Birdcage</span></li>
+          <li data-item="skull"><img src="/assets/games/found-skull.webp" alt="" width="240" height="240" /><span>Skull</span></li>
+          <li data-item="hourglass"><img src="/assets/games/found-hourglass.webp" alt="" width="240" height="240" /><span>Hourglass</span></li>
+          <li data-item="pocket-watch"><img src="/assets/games/found-pocket-watch.webp" alt="" width="240" height="240" /><span>Pocket watch</span></li>
+          <li data-item="emerald-ring"><img src="/assets/games/found-emerald-ring.webp" alt="" width="240" height="240" /><span>Emerald ring</span></li>
+          <li data-item="compass"><img src="/assets/games/found-compass.webp" alt="" width="240" height="240" /><span>Compass</span></li>
+          <li data-item="golden-key"><img src="/assets/games/found-golden-key.webp" alt="" width="240" height="240" /><span>Golden key</span></li>
+          <li data-item="porcelain-face"><img src="/assets/games/found-porcelain-face.webp" alt="" width="240" height="240" /><span>Porcelain face</span></li>
+          <li data-item="candle"><img src="/assets/games/found-candle.webp" alt="" width="240" height="240" /><span>Candle</span></li>
+          <li data-item="oil-lamp"><img src="/assets/games/found-oil-lamp.webp" alt="" width="240" height="240" /><span>Oil lamp</span></li>
+        </ul>
+        <div class="tray-foot">
+          <button type="button" class="again" id="again" hidden>Play Again</button>
+          <p>This mini search was made for the website. It isn&rsquo;t a screenshot from the game.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="about-game">
+      <div class="about-game-inner">
+        <p class="lead">A hidden object game set in a moonlit, overgrown greenhouse. Find all twelve missing objects before the clock runs out.</p>
+        <dl>
+          <div><dt>Twelve hidden objects</dt><dd>Search the clutter, the shadows, and the ivy until you have the full dozen.</dd></div>
+          <div><dt>One ticking clock</dt><dd>Look closely, but don&rsquo;t linger. Time is always running out.</dd></div>
+          <div><dt>A greenhouse after dark</dt><dd>Broken glass, a watchful raven, and lantern light under a full moon.</dd></div>
+        </dl>
+      </div>
+    </section>
+
+    <section class="next">
+      <h2>In development</h2>
+      <p>The Missing Dozen isn&rsquo;t out yet. We&rsquo;ll post news here as it gets closer.</p>
+      <div class="cta-group">
+        <a href="/support" class="btn btn-primary">Contact Studio</a>
+        <a href="/projects" class="btn btn-secondary">See All Games</a>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <div>&copy; <span id="year"></span> Candela Interactive. All rights reserved.</div>
+      <div class="footer-links">
+        <a href="/privacy">Privacy Policy</a>
+        <a href="/support">Support</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    document.getElementById('year').textContent = new Date().getFullYear();
+  </script>
+  <script src="/assets/missing-dozen.js"></script>
+</body>
+</html>

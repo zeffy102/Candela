@@ -1,0 +1,183 @@
+/* The Missing Dozen: colors taken from the key art.
+   Moonlit glass, ivy, aged brass and the red velvet of the ring box. */
+.dozen {
+  --night: #0c1820;
+  --ivy: #1f2f22;
+  --brass: #c8a45a;
+  --brass-light: #ecd9a0;
+  --velvet: #4b1420;
+  --velvet-deep: #2c0b13;
+  --parchment: #ece2c8;
+  background: var(--night);
+  color: var(--parchment);
+  font-family: 'Vollkorn', Georgia, serif;
+  font-size: 1.1rem;
+}
+
+.dozen header { background: rgba(12, 24, 32, 0.95); }
+.dozen nav a, .dozen footer, .dozen .footer-links a { color: #c3cfd0; }
+.dozen section { padding: 0; }
+
+.dozen h2, .dozen dt {
+  font-family: 'Almendra', 'Vollkorn', Georgia, serif;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+/* The key art is the hero. Its title is part of the picture. */
+.greenhouse {
+  position: relative;
+  overflow: hidden;
+  aspect-ratio: 16 / 9;
+  cursor: crosshair;
+  user-select: none;
+  -webkit-user-select: none;
+  touch-action: manipulation;
+}
+
+.greenhouse-art { display: block; width: 100%; height: 100%; }
+
+.hidden-object {
+  position: absolute;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: crosshair;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.hidden-object::before {
+  content: '';
+  position: absolute;
+  inset: -4px;
+  border-radius: 50%;
+}
+
+.hidden-object.found::before {
+  border: 3px solid var(--brass-light);
+  box-shadow: 0 0 14px rgba(236, 217, 160, 0.7);
+}
+
+.hidden-object.missed::before { border: 3px dashed #fff; }
+.dozen .hidden-object:focus-visible { outline: 3px solid #fff; outline-offset: 4px; }
+
+/* Magnifying glass that follows the pointer */
+.lens {
+  --size: clamp(92px, 13vw, 200px);
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: var(--size);
+  height: var(--size);
+  border-radius: 50%;
+  border: clamp(4px, 0.55vw, 8px) solid var(--brass);
+  background-color: var(--night);
+  background-repeat: no-repeat;
+  background-origin: border-box;
+  box-shadow: 0 0 0 2px #5f4720, inset 0 0 18px rgba(0, 0, 0, 0.55), 0 8px 24px rgba(0, 0, 0, 0.6);
+  pointer-events: none;
+  visibility: hidden;
+}
+
+.lens.on { visibility: visible; }
+
+/* Velvet tray for the finds */
+.dozen .tray { background: linear-gradient(#1c110c, var(--night)); padding: 24px 24px 64px; }
+.tray-inner { max-width: 1180px; margin: 0 auto; }
+
+.tray-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  min-height: 84px;
+  margin-bottom: 20px;
+}
+
+.tray-head h2 { font-size: clamp(1.3rem, 2.5vw, 2rem); }
+
+.clock {
+  font-family: 'Almendra', Georgia, serif;
+  font-size: clamp(2.3rem, 4.8vw, 3.8rem);
+  font-weight: 700;
+  line-height: 1;
+  color: var(--brass-light);
+  font-variant-numeric: tabular-nums;
+  flex: none;
+}
+
+.clock.low { color: #ff9a7a; }
+
+.finds {
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 6px;
+  padding: 6px;
+  background: var(--brass);
+  border-radius: 6px;
+}
+
+.finds li {
+  background: radial-gradient(circle at 50% 40%, var(--velvet), var(--velvet-deep));
+  padding: 14px 8px 12px;
+  text-align: center;
+  line-height: 1.2;
+}
+
+.finds img {
+  display: block;
+  width: min(100%, 112px);
+  height: auto;
+  margin: 0 auto 10px;
+  border-radius: 50%;
+  opacity: 0;
+}
+
+.finds .found img { opacity: 1; transition: opacity 0.6s ease-out; }
+.finds .found span { color: var(--brass-light); text-decoration: line-through; }
+
+.tray-foot { min-height: 52px; margin-top: 24px; display: flex; align-items: center; gap: 24px; flex-wrap: wrap; }
+.tray-foot p { font-size: 1rem; color: #b9c4c2; }
+
+.again {
+  font: 700 1rem 'Montserrat', sans-serif;
+  color: #21160a;
+  background: var(--brass-light);
+  border: 0;
+  border-radius: 6px;
+  padding: 14px 26px;
+  cursor: pointer;
+}
+
+.again[hidden] { display: none; }
+.again:hover { background: #fff3cc; }
+.dozen .again:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
+
+.dozen .about-game { background: var(--ivy); padding: 76px 24px; }
+.about-game-inner { max-width: 1080px; margin: 0 auto; }
+.about-game .lead { font-size: clamp(1.4rem, 2.7vw, 2.05rem); line-height: 1.4; max-width: 27em; margin-bottom: 52px; }
+.about-game dl { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 44px; }
+.about-game dt { font-size: 1.55rem; color: var(--brass-light); margin-bottom: 8px; }
+
+.dozen .next { padding: 76px 24px 60px; text-align: center; }
+.dozen .next h2 { font-size: clamp(2rem, 4.2vw, 3rem); color: var(--brass-light); margin-bottom: 12px; }
+.dozen .next p { margin-bottom: 28px; }
+.dozen .btn-secondary { color: #fff; }
+.dozen footer { margin: 0; }
+
+@media (max-width: 800px) {
+  .dozen .tray { padding: 12px 12px 48px; }
+  .tray-head { min-height: 76px; margin-bottom: 10px; gap: 16px; }
+  .finds { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 4px; padding: 4px; }
+  .finds li { padding: 8px 4px; font-size: 0.92rem; }
+  .finds img { width: 52px; margin-bottom: 5px; }
+  .hidden-object::before { inset: -6px; }
+  .hidden-object.found::before, .hidden-object.missed::before { inset: -2px; border-width: 2px; }
+  .about-game dl { grid-template-columns: minmax(0, 1fr); gap: 28px; }
+  .about-game .lead { margin-bottom: 40px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .finds .found img { transition: none; }
+}

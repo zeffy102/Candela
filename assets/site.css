@@ -511,6 +511,43 @@ button:focus-visible {
   margin-top: auto;
 }
 
+/* The whole tile opens the game's page */
+.game-card,
+.game-row {
+  position: relative;
+}
+
+.game-card .btn::after,
+.game-row .btn::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+}
+
+/* A lifted button would shrink the pressable area back to the button itself */
+.game-card .btn:hover,
+.game-row .btn:hover {
+  transform: none;
+}
+
+.game-card:not(.coming-card):hover {
+  border-color: var(--gold-bright);
+}
+
+.coming-card {
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  padding: 48px 36px;
+  background: none;
+  border: 1px dashed rgba(251, 176, 36, 0.45);
+}
+
+.coming-card p {
+  max-width: 400px;
+  margin: 0;
+}
+
 /* Projects page: picture beside the write-up */
 .game-row {
   display: grid;
