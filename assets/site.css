@@ -716,3 +716,68 @@ button:focus-visible {
     letter-spacing: 0.03em;
   }
 }
+
+/* Privacy and game support pages */
+.legal {
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 64px 0 72px;
+}
+
+.legal h1,
+.legal h2 {
+  font-family: 'Montserrat', sans-serif;
+  line-height: 1.22;
+}
+
+.legal h1 {
+  font-size: clamp(1.8rem, 4vw, 2.6rem);
+  margin-bottom: 16px;
+}
+
+.legal h2 {
+  font-size: 1.25rem;
+  margin: 36px 0 10px;
+}
+
+.legal p,
+.legal li {
+  color: #c9c5ba;
+}
+
+.legal p {
+  margin-bottom: 14px;
+}
+
+.legal ul {
+  padding-left: 1.2em;
+}
+
+.legal li {
+  margin-bottom: 8px;
+}
+
+.legal strong {
+  color: var(--text-primary);
+}
+
+.legal a:not(.btn),
+.help-list a {
+  color: var(--gold-bright);
+}
+
+.legal .effective {
+  color: var(--text-muted);
+  margin-bottom: 24px;
+}
+
+.legal .summary {
+  color: var(--text-primary);
+  font-size: 1.2rem;
+}
+
+/* Email addresses read better in their real case, and fit on phones */
+.btn[href^="mailto:"] {
+  text-transform: none;
+  letter-spacing: 0.01em;
+}
