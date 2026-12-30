@@ -130,10 +130,8 @@ nav a:hover {
 }
 
 .hero-logo {
-  max-width: 640px;
   width: 100%;
   height: auto;
-  margin: 0 auto 28px;
   display: block;
   /* Let the ambient glow show through the video's black background */
   mix-blend-mode: screen;
@@ -146,6 +144,8 @@ nav a:hover {
 
 .hero-intro {
   position: relative;
+  max-width: 640px;
+  margin: 0 auto 28px;
 }
 
 /* Sits over the video, visually hidden until it is needed */
@@ -157,6 +157,22 @@ nav a:hover {
   height: 100%;
   width: auto;
   opacity: 0;
+}
+
+/* Intro finished: the logo image takes over from the video's last frame, in the
+   same spot. Some browsers stop drawing a finished video after scrolling. */
+.settled .hero-logo {
+  visibility: hidden;
+  mix-blend-mode: normal;
+}
+
+.settled .hero-still {
+  opacity: 1;
+  left: 18.554%;
+  top: 12.887%;
+  width: 61.210%;
+  height: auto;
+  transform: none;
 }
 
 .show-still .hero-logo { visibility: hidden; }
